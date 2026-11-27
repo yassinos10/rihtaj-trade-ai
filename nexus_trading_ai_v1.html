@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXUS TRADING AI — Prototype</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2b;--panel2:#182338;--line:#26334b;--txt:#edf3ff;--muted:#91a0ba;--cyan:#55d6d0;--green:#45c486;--red:#ef737d;--gold:#f0c36a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -20%,#1a3150 0,transparent 35%),var(--bg);color:var(--txt);font:14px/1.5 Inter,system-ui,Arial}
+button,select{font:inherit;color:inherit;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:9px 12px}
+button{cursor:pointer}button:hover{border-color:var(--cyan)}.wrap{max-width:1440px;margin:auto;padding:18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),#6377f5);display:grid;place-items:center;color:#07111d;font-weight:900;font-size:18px}
+h1{font-size:17px;letter-spacing:.08em;margin:0}.sub{color:var(--muted);font-size:11px}.actions{display:flex;gap:8px;align-items:center}
+.notice{border:1px solid #6a5530;background:#2a2419;color:#f5d99c;padding:10px 13px;border-radius:10px;margin-bottom:15px;font-size:12px}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,.8fr);gap:14px}
+.panel{background:linear-gradient(180deg,#141e31,#101827);border:1px solid var(--line);border-radius:14px;padding:15px;min-width:0}
+.panel h2{font-size:13px;margin:0 0 12px;color:#dce8ff}.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.price{font-size:27px;font-weight:750;letter-spacing:-.04em}.change{color:var(--green);font-size:12px}.muted{color:var(--muted)}
+.chart{height:330px;width:100%;display:block;background:#0c1422;border-radius:10px;border:1px solid #1d2a40}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0}
+.metric{background:#101a2a;border:1px solid var(--line);border-radius:10px;padding:10px}.metric small{display:block;color:var(--muted);font-size:10px}.metric strong{font-size:15px}
+.pill{display:inline-flex;border:1px solid var(--line);border-radius:30px;padding:3px 8px;font-size:10px;color:var(--muted)}
+.signal{padding:12px;border-radius:10px;background:#10251f;border:1px solid #245b49}.signal strong{color:var(--green)}
+.stack{display:grid;gap:12px}.rowline{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #202c40}.rowline:last-child{border:0}
+.tag{font-size:10px;border-radius:5px;padding:3px 6px;background:#1d3043;color:var(--cyan)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.tabs button{font-size:11px;padding:6px 10px}.tabs button.active{background:#173c45;border-color:#397b80;color:#a5fff3}
+.full{margin-top:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+footer{color:var(--muted);font-size:11px;text-align:center;padding:22px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.chart{height:260px}}
+@media(max-width:480px){.wrap{padding:11px}.price{font-size:23px}.actions{width:100%;justify-content:space-between}.panel{padding:12px}}
+</style>
+</head>
+<body><div class="wrap">
+<header>
+ <div class="brand"><div class="logo">N</div><div><h1>NEXUS TRADING AI</h1><div class="sub" data-i="tagline">Analyse de marché • Prototype éducatif</div></div></div>
+ <div class="actions"><span class="pill">DEMO / PAPER ONLY</span><select id="lang" aria-label="Language"><option value="fr">FR</option><option value="ar">عربي</option><option value="en">EN</option></select><button id="theme" title="Toggle display">◐</button></div>
+</header>
+<div class="notice" data-i="notice">Données fictives de démonstration. Cette version ne fournit pas de cours en direct, de conseil financier ni d’exécution d’ordres.</div>
+<div class="grid">
+ <main class="panel">
+  <div class="topline"><div><div class="muted" data-i="instrument">Instrument de démonstration</div><div style="font-weight:700;font-size:16px">XAU/USD <span class="pill">SIMULÉ</span></div></div><div style="text-align:right"><div class="price" id="price">2,354.80</div><div class="change">+0.42% <span data-i="session">variation fictive</span></div></div></div>
+  <div class="tabs"><button class="active">M15</button><button>H1</button><button>H4</button><button>D1</button><span class="muted" style="align-self:center;font-size:11px" data-i="tf">Période d’affichage</span></div>
+  <canvas id="chart" class="chart" aria-label="Simulated candlestick chart"></canvas>
+  <div class="metrics">
+   <div class="metric"><small data-i="trend">Biais simulé</small><strong style="color:var(--green)" data-i="bull">Haussier</strong></div>
+   <div class="metric"><small>ICT</small><strong>FVG / OB</strong></div>
+   <div class="metric"><small>GANN</small><strong>Temps + prix</strong></div>
+   <div class="metric"><small data-i="confidence">Confiance</small><strong>—</strong></div>
+  </div>
+ </main>
+ <aside class="stack">
+  <section class="panel"><h2 data-i="aiTitle">NEXUS AI — Lecture pédagogique</h2><div class="signal"><strong data-i="scenario">Scénario à surveiller</strong><p style="margin:6px 0 0;font-size:12px" data-i="scenarioText">Le graphique est simulé. Le moteur d’analyse n’est pas encore connecté aux données de marché.</p></div></section>
+  <section class="panel"><h2 data-i="confluence">Confluence ICT + GANN</h2>
+   <div class="rowline"><span>Liquidity sweep</span><span class="tag" data-i="pending">À développer</span></div>
+   <div class="rowline"><span>Fair Value Gap</span><span class="tag" data-i="pending">À développer</span></div>
+   <div class="rowline"><span>Order Block</span><span class="tag" data-i="pending">À développer</span></div>
+   <div class="rowline"><span>GANN time cycle</span><span class="tag" data-i="pending">À développer</span></div>
+  </section>
+  <section class="panel"><h2 data-i="risk">Gestion du risque — mode simulation</h2>
+   <div class="rowline"><span data-i="balance">Capital fictif</span><strong>10,000</strong></div>
+   <div class="rowline"><span data-i="riskTrade">Risque théorique / idée</span><strong>0.5%</strong></div>
+   <div class="rowline"><span data-i="rr">Ratio étudié</span><strong>1:2</strong></div>
+   <div class="muted" style="font-size:11px" data-i="riskNote">Valeurs d’exemple uniquement, sans ordre réel.</div>
+  </section>
+ </aside>
+</div>
+<div class="two full">
+ <section class="panel"><h2 data-i="modules">Modules de la feuille de route</h2>
+  <div class="rowline"><span>01 · <span data-i="charts">Graphiques & indicateurs</span></span><span class="tag">V1 UI</span></div>
+  <div class="rowline"><span>02 · ICT + GANN Engine</span><span class="tag" data-i="planned">Planifié</span></div>
+  <div class="rowline"><span>03 · Backtesting</span><span class="tag" data-i="planned">Planifié</span></div>
+  <div class="rowline"><span>04 · Alertes & journal</span><span class="tag" data-i="planned">Planifié</span></div>
+ </section>
+ <section class="panel"><h2 data-i="next">Prochaine étape technique</h2>
+  <p class="muted" style="font-size:12px" data-i="nextText">Connecter une source de données autorisée, intégrer un moteur de graphiques robuste, puis développer et tester les règles ICT/GANN sur données historiques avant toute autre fonctionnalité.</p>
+  <span class="pill">Responsive • FR / AR / EN</span>
+ </section>
+</div>
+<footer data-i="footer">NEXUS TRADING AI · Prototype d’interface · Aucun ordre réel ni recommandation d’investissement</footer>
+</div>
+<script>
+const translations={
+fr:{tagline:"Analyse de marché • Prototype éducatif",notice:"Données fictives de démonstration. Cette version ne fournit pas de cours en direct, de conseil financier ni d’exécution d’ordres.",instrument:"Instrument de démonstration",session:"variation fictive",tf:"Période d’affichage",trend:"Biais simulé",bull:"Haussier",confidence:"Confiance",aiTitle:"NEXUS AI — Lecture pédagogique",scenario:"Scénario à surveiller",scenarioText:"Le graphique est simulé. Le moteur d’analyse n’est pas encore connecté aux données de marché.",confluence:"Confluence ICT + GANN",pending:"À développer",risk:"Gestion du risque — mode simulation",balance:"Capital fictif",riskTrade:"Risque théorique / idée",rr:"Ratio étudié",riskNote:"Valeurs d’exemple uniquement, sans ordre réel.",modules:"Modules de la feuille de route",charts:"Graphiques & indicateurs",planned:"Planifié",next:"Prochaine étape technique",nextText:"Connecter une source de données autorisée, intégrer un moteur de graphiques robuste, puis développer et tester les règles ICT/GANN sur données historiques avant toute autre fonctionnalité.",footer:"NEXUS TRADING AI · Prototype d’interface · Aucun ordre réel ni recommandation d’investissement"},
+ar:{tagline:"تحليل الأسواق • نموذج تعليمي أولي",notice:"بيانات تجريبية وهمية. هذه النسخة لا تعرض أسعاراً مباشرة ولا تقدم نصائح مالية ولا تنفذ أوامر تداول.",instrument:"أداة تجريبية",session:"تغير افتراضي",tf:"الإطار الزمني",trend:"الاتجاه الافتراضي",bull:"صاعد",confidence:"الثقة",aiTitle:"NEXUS AI — قراءة تعليمية",scenario:"سيناريو للمراقبة",scenarioText:"الرسم البياني تجريبي. محرك التحليل غير متصل بعد ببيانات السوق.",confluence:"توافق ICT + GANN",pending:"قيد التطوير",risk:"إدارة المخاطر — وضع المحاكاة",balance:"رأس مال افتراضي",riskTrade:"مخاطرة نظرية لكل فكرة",rr:"نسبة قيد الدراسة",riskNote:"قيم توضيحية فقط، دون أوامر حقيقية.",modules:"مراحل تطوير المنصة",charts:"الرسوم البيانية والمؤشرات",planned:"مخطط له",next:"الخطوة التقنية القادمة",nextText:"ربط مصدر بيانات مرخص، وإضافة محرك رسوم بيانية موثوق، ثم تطوير واختبار قواعد ICT وGANN على بيانات تاريخية قبل إضافة الوظائف الأخرى.",footer:"NEXUS TRADING AI · نموذج أولي للواجهة · لا ينفذ صفقات ولا يقدم توصيات استثمارية"},
+en:{tagline:"Market analysis • Educational prototype",notice:"Fictional demo data. This version has no live prices, financial advice, or order execution.",instrument:"Demo instrument",session:"simulated change",tf:"Display timeframe",trend:"Simulated bias",bull:"Bullish",confidence:"Confidence",aiTitle:"NEXUS AI — Educational readout",scenario:"Scenario to monitor",scenarioText:"The chart is simulated. The analysis engine is not yet connected to market data.",confluence:"ICT + GANN confluence",pending:"To be built",risk:"Risk management — simulation mode",balance:"Virtual capital",riskTrade:"Theoretical risk / idea",rr:"Ratio under study",riskNote:"Example values only; no real orders.",modules:"Development roadmap",charts:"Charts & indicators",planned:"Planned",next:"Next technical step",nextText:"Connect an authorized data source, integrate a robust charting engine, then develop and test ICT/GANN rules on historical data before adding further features.",footer:"NEXUS TRADING AI · UI prototype · No live orders or investment recommendations"}
+};
+const lang=document.getElementById('lang');
+function setLang(v){document.documentElement.lang=v;document.documentElement.dir=v==='ar'?'rtl':'ltr';document.querySelectorAll('[data-i]').forEach(e=>{let k=e.dataset.i;e.textContent=translations[v][k]||e.textContent});}
+lang.addEventListener('change',e=>setLang(e.target.value));
+document.getElementById('theme').onclick=()=>{document.body.style.filter=document.body.style.filter?'':'brightness(1.15)'};
+const c=document.getElementById('chart'),ctx=c.getContext('2d');
+function draw(){
+ const dpr=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;c.width=w*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);
+ ctx.fillStyle='#0c1422';ctx.fillRect(0,0,w,h);
+ ctx.strokeStyle='#1c2a40';ctx.lineWidth=1;
+ for(let i=1;i<6;i++){let y=h*i/6;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+ for(let i=1;i<9;i++){let x=w*i/9;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}
+ let vals=[],p=.53;for(let i=0;i<54;i++){p+=((Math.sin(i*.62)*.018)+(Math.random()-.48)*.035);p=Math.max(.18,Math.min(.84,p));vals.push(p)}
+ const step=w/58;
+ vals.forEach((v,i)=>{let x=8+i*step,open=(i?vals[i-1]:v)+((Math.random()-.5)*.025),close=v,top=Math.min(open,close),bot=Math.max(open,close),up=Math.max(0,top-(Math.random()*.025)),dn=Math.min(1,bot+(Math.random()*.025)),col=close<open?'#ef737d':'#45c486';
+ ctx.strokeStyle=col;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x+step/2,up*h);ctx.lineTo(x+step/2,dn*h);ctx.stroke();
+ ctx.fillStyle=col;let y=top*h,hh=Math.max(3,(bot-top)*h);ctx.fillRect(x,y,Math.max(3,step*.55),hh);
+ });
+ ctx.fillStyle='#91a0ba';ctx.font='10px system-ui';ctx.fillText('SIMULATED MARKET DATA',10,16);
+}
+window.addEventListener('resize',draw);draw();setLang('fr');
+</script></body></html>
